@@ -13,30 +13,29 @@ export const nav = [
 ];
 
 export const hero = {
+  eyebrow: "JS Montagem e Manutenção · On-Offshore",
   headline: ["Construímos estruturas.", "Sustentamos operações."],
   subheadline:
     "Soluções em fabricação, montagem e manutenção para os setores naval, offshore, industrial e civil.",
-  scope: ["Fabricação", "Montagem", "Manutenção"],
-  image: images.hero,
-  // Arquivos da fotografia principal, gerados a partir do master restaurado
-  // em 03_ASSETS/Magnific_Restored. O recorte vertical serve o mobile.
+  // Fotografia principal: asset conceitual KV01, com recorte vertical no mobile.
+  image: images.kvHero,
   sources: {
     desktop: [
-      { src: "/img/hero-1200.webp", width: 1200 },
-      { src: "/img/hero-2400.webp", width: 2400 },
+      { src: "/img/kv01_hero-1200.webp", width: 1200 },
+      { src: "/img/kv01_hero-2400.webp", width: 2400 },
     ],
-    mobile: "/img/hero-mobile-1200.webp",
+    mobile: "/img/kv01_hero-mobile-1200.webp",
   },
-  // Fotografia de apoio, em primeiro plano sobre a principal.
-  support: images.industrial,
+  // Registro real em destaque discreto: fotografia do material da JS, restaurada.
+  record: { image: images.hero, label: "Registro de fabricação", href: "#estrutura", cta: "Ver estrutura" },
   place: "Rio de Janeiro, RJ",
-  // Vídeo opcional, sem áudio. Arquivos em /public/hero. Com tudo null a
-  // hero usa só a fotografia, que é o estado principal da peça.
+  coordinates: "22°54′S · 43°12′W",
+  // Take 01 (04_MOTION/Hero_Final). Só no desktop; no mobile fica a fotografia.
   video: {
-    mp4: null as string | null,
+    mp4: "/hero/take01-offshore-human-view.mp4" as string | null,
     webm: null as string | null,
     mobileMp4: null as string | null,
-    conceptual: true, // true se o filme usar imagens geradas
+    conceptual: true,
   },
 };
 
@@ -66,7 +65,7 @@ export const about = {
   ],
 };
 
-export type Segment = { id: string; title: string; text: string; scope: string[]; image: SiteImage };
+export type Segment = { id: string; title: string; short: string; text: string; scope: string[]; image: SiteImage };
 
 export const segments = {
   title: ["Diferentes ambientes.", "Uma mesma capacidade de execução."],
@@ -74,13 +73,15 @@ export const segments = {
     {
       id: "naval",
       title: "Naval & Offshore",
+      short: "Naval & Offshore",
       text: "Manutenção, reparo e fabricação para embarcações e unidades offshore.",
       scope: ["Tubulações e válvulas", "Estruturas e olhais de içamento", "Dutos de HVAC e isolamento", "Cestas e caixas metálicas"],
-      image: images.naval,
+      image: images.kvOffshore,
     },
     {
       id: "industrial",
       title: "Industrial",
+      short: "Industrial",
       text: "Fabricação e montagem de sistemas para plantas industriais.",
       scope: ["Linhas, redes e spools", "Tanques, silos e vasos de pressão", "Skids de gases", "Esteiras transportadoras"],
       image: images.industrial,
@@ -88,6 +89,7 @@ export const segments = {
     {
       id: "civil",
       title: "Civil & Estruturas Metálicas",
+      short: "Civil",
       text: "Estruturas metálicas para galpões, pontes e construção modular.",
       scope: ["Galpões e construção modular", "Pontes, viadutos e passarelas", "Escadas e mezaninos", "Estruturas pesadas"],
       image: images.civil,
@@ -100,7 +102,7 @@ export type Capability = { title: string; summary: string; items: string[] };
 export const capabilities = {
   title: "Competência técnica em cada etapa.",
   intro: "Oito frentes de trabalho que cobrem o ciclo completo de um serviço.",
-  image: images.capabilities,
+  image: images.kvWelding,
   groups: [
     {
       title: "Caldeiraria e estruturas metálicas",

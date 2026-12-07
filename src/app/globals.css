@@ -118,6 +118,12 @@
     animation: hero-drift 32s ease-in-out infinite alternate;
   }
 
+  /* Linha vertical do grid da hero, que cresce na entrada. */
+  .grid-line {
+    transform-origin: top;
+    animation: line-grow 1.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
   /* Régua técnica: marcas finas a cada meia coluna do grid. */
   .ruler {
     height: 7px;
@@ -157,6 +163,15 @@
   to {
     opacity: 1;
     transform: translateY(0);
+  }
+}
+
+@keyframes line-grow {
+  from {
+    transform: scaleY(0);
+  }
+  to {
+    transform: scaleY(1);
   }
 }
 

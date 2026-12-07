@@ -1,6 +1,7 @@
 import { clients, closing } from "@/data/site";
 import { Reveal, RevealTitle } from "@/components/ui/Reveal";
 import { SectionLabel } from "@/components/ui/SectionLabel";
+import { GridLines } from "@/components/ui/GridLines";
 
 // Marcas só são publicadas quando validadas. Em desenvolvimento a faixa
 // aparece com espaços vazios para avaliar o desenho.
@@ -30,8 +31,9 @@ function ClientsBand() {
 export function Closing() {
   return (
     <footer id="contato">
-      <div className="bg-blue py-20 text-white md:py-32">
-        <div className="wrap">
+      <div className="relative bg-blue py-20 text-white md:py-32">
+        <GridLines />
+        <div className="wrap relative">
           {showClients ? <ClientsBand /> : null}
 
           <div className={`grid gap-y-12 md:grid-cols-12 md:gap-x-8 ${showClients ? "pt-14 md:pt-20" : ""}`}>

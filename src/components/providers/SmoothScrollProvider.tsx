@@ -6,6 +6,12 @@ import { MotionConfig } from "framer-motion";
 
 type Props = { children: React.ReactNode };
 
+declare global {
+  interface Window {
+    __lenis?: Lenis;
+  }
+}
+
 export function SmoothScrollProvider({ children }: Props) {
   const lenisRef = useRef<Lenis | null>(null);
 
@@ -26,6 +32,7 @@ export function SmoothScrollProvider({ children }: Props) {
       touchMultiplier: 1.1,
     });
     lenisRef.current = lenis;
+    window.__lenis = lenis; // usado para rolar até um ponto exato (ex.: abas de atuação)
 
     let rafId = 0;
     const raf = (time: number) => {
@@ -37,6 +44,7 @@ export function SmoothScrollProvider({ children }: Props) {
     return () => {
       cancelAnimationFrame(rafId);
       lenis.destroy();
+      window.__lenis = undefined;
       lenisRef.current = null;
     };
   }, []);
