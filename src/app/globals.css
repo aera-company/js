@@ -1,0 +1,109 @@
+@import "tailwindcss";
+
+/* Tokens do tema. Paleta de 02_BRAND/Color_Palette/palette.json. */
+:root {
+  --background: #f3f4f5;
+  --paper: #ffffff;
+  --foreground: #0b111a;
+  --graphite: #303840;
+  --muted: #5b6670;
+  --steel: #b8c1ca;
+  --line: rgba(11, 17, 26, 0.14);
+  --accent: #d92730;
+  --navy: #0b111a;
+  --radius: 28px;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-paper: var(--paper);
+  --color-foreground: var(--foreground);
+  --color-graphite: var(--graphite);
+  --color-muted: var(--muted);
+  --color-steel: var(--steel);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-navy: var(--navy);
+  --font-sans: var(--font-display);
+  --font-mono: var(--font-geist-mono);
+}
+
+@layer base {
+  html,
+  body {
+    background: var(--background);
+    color: var(--foreground);
+    font-family: var(--font-display), system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    text-rendering: optimizeLegibility;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  :where(a, button, [role="button"]):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: 8px;
+  }
+
+  a,
+  button {
+    touch-action: manipulation;
+  }
+}
+
+@layer components {
+  /* Rótulo técnico pequeno, sem caixa alta. */
+  .label {
+    font-family: var(--font-geist-mono), ui-monospace, monospace;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.01em;
+  }
+
+  .display {
+    font-weight: 600;
+    letter-spacing: -0.035em;
+    line-height: 0.98;
+    font-stretch: 96%;
+  }
+
+  .wrap {
+    width: 100%;
+    max-width: 1360px;
+    margin-inline: auto;
+    padding-inline: clamp(20px, 4vw, 56px);
+  }
+
+  .hero-media {
+    animation: hero-settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+@keyframes hero-settle {
+  from {
+    transform: scale(1.07);
+  }
+  to {
+    transform: scale(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
