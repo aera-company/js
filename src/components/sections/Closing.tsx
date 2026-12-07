@@ -1,45 +1,101 @@
-import { brand, closing } from "@/data/site";
-import { AnimatedItem, AnimatedSection } from "@/components/ui/AnimatedSection";
+import { clients, closing } from "@/data/site";
+import { Reveal, RevealTitle } from "@/components/ui/Reveal";
+import { SectionLabel } from "@/components/ui/SectionLabel";
+
+// Marcas só são publicadas quando validadas. Em desenvolvimento a faixa
+// aparece com espaços vazios para avaliar o desenho.
+const showClients = clients.items.length > 0 || process.env.NODE_ENV !== "production";
+
+function ClientsBand() {
+  const slots = clients.items.length > 0 ? clients.items : Array.from({ length: clients.placeholderSlots }, () => null);
+  return (
+    <div className="border-b border-white/20 pb-14 md:pb-20">
+      <p className="label text-white/60">{clients.title}</p>
+      <ul className="mt-6 grid grid-cols-2 gap-px bg-white/15 md:grid-cols-6">
+        {slots.map((c, i) => (
+          <li key={c?.name ?? i} className="flex h-24 items-center justify-center bg-blue px-6">
+            {c ? (
+              // eslint-disable-next-line @next/next/no-img-element
+              <img src={c.logo} alt={c.name} loading="lazy" className="max-h-10 w-auto brightness-0 invert" />
+            ) : (
+              <span className="label text-white/30">Marca a validar</span>
+            )}
+          </li>
+        ))}
+      </ul>
+    </div>
+  );
+}
 
 export function Closing() {
   return (
-    <footer className="wrap pb-10 pt-10 md:pb-14 md:pt-16">
-      <AnimatedSection className="border-t border-line pt-14 md:pt-24">
-        <AnimatedItem>
-          <span aria-hidden className="block h-[3px] w-12 bg-accent" />
-        </AnimatedItem>
-        <AnimatedItem>
-          <h2 className="display mt-8 max-w-[13ch] text-[clamp(2.75rem,8.6vw,8.5rem)]">
-            {closing.headline}
-          </h2>
-        </AnimatedItem>
+    <footer id="contato">
+      <div className="bg-blue py-20 text-white md:py-32">
+        <div className="wrap">
+          {showClients ? <ClientsBand /> : null}
 
-        <AnimatedItem className="mt-16 grid gap-10 border-t border-line pt-8 md:mt-28 md:grid-cols-12 md:gap-8">
-          <div className="md:col-span-4">
+          <div className={`grid gap-y-12 md:grid-cols-12 md:gap-x-8 ${showClients ? "pt-14 md:pt-20" : ""}`}>
+            <div className="md:col-span-7">
+              <Reveal>
+                <SectionLabel index="05">Contato</SectionLabel>
+              </Reveal>
+              <h2 className="display mt-8 max-w-[11ch] text-[clamp(2.5rem,6.6vw,6.25rem)]">
+                <RevealTitle>{closing.headline}</RevealTitle>
+              </h2>
+            </div>
+
+            <Reveal className="md:col-span-4 md:col-start-9 md:self-end">
+              <dl>
+                <div className="border-t border-white/25 py-4">
+                  <dt className="label text-white/70">Comercial</dt>
+                  <dd className="mt-1 text-xl">{closing.contactName}</dd>
+                </div>
+                <div className="border-t border-white/25 py-4">
+                  <dt className="label text-white/70">Telefone e WhatsApp</dt>
+                  <dd className="mt-1 flex flex-wrap items-baseline gap-x-5 gap-y-1 text-xl">
+                    <a href={closing.phoneHref} className="underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+                      {closing.phoneLabel}
+                    </a>
+                    <a href={closing.whatsappHref} target="_blank" rel="noreferrer" className="label text-white/70 underline decoration-white/30 underline-offset-4 transition-colors hover:text-white">
+                      Abrir WhatsApp
+                    </a>
+                  </dd>
+                </div>
+                <div className="border-y border-white/25 py-4">
+                  <dt className="label text-white/70">E-mail</dt>
+                  <dd className="mt-1 text-xl">
+                    <a href={`mailto:${closing.email}`} className="break-all underline decoration-white/30 underline-offset-4 transition-colors hover:decoration-white">
+                      {closing.email}
+                    </a>
+                  </dd>
+                </div>
+              </dl>
+            </Reveal>
+          </div>
+        </div>
+      </div>
+
+      <div className="bg-paper">
+        <div className="wrap flex flex-col gap-8 py-10 md:flex-row md:items-end md:justify-between md:py-12">
+          <div>
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/brand/logo_assinatura_original.png"
-              alt="JS Montagem e Manutenção On-Offshore, logo original"
+              alt={closing.company}
               width={546}
               height={177}
               loading="lazy"
-              className="h-auto w-[220px] mix-blend-multiply"
+              className="h-auto w-[230px]"
             />
-            <p className="label mt-3 text-muted">Logo original, sem alterações</p>
+            <p className="mt-4 text-[15px] text-muted">{closing.company}</p>
           </div>
-          <div className="md:col-span-4">
-            <p className="text-xl font-semibold tracking-[-0.02em]">
-              {brand.signature}
-            </p>
-            <p className="mt-1 text-muted">{brand.preview}</p>
+          <div className="label text-muted md:text-right">
+            <p className="text-foreground">{closing.credit}</p>
+            <p className="mt-1">{closing.preview}</p>
+            <p className="mt-3">{closing.disclaimer}</p>
           </div>
-          <div className="md:col-span-4">
-            <p className="text-xl font-semibold tracking-[-0.02em]">{closing.credit}</p>
-            <p className="mt-1 text-muted">{closing.creditLine}</p>
-            <p className="label mt-6 max-w-[38ch] text-muted">{closing.disclaimer}</p>
-          </div>
-        </AnimatedItem>
-      </AnimatedSection>
+        </div>
+      </div>
     </footer>
   );
 }

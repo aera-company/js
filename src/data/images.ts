@@ -1,8 +1,10 @@
-// Manifesto de imagens da landing.
-// kind "documental": registro extraído do PDF institucional, contexto a confirmar.
-// kind "conceitual": imagem gerada, apenas ilustrativa (nenhuma na V01).
-// Os arquivos em /public/img são derivados de 03_ASSETS/Preprocessed.
-// Para a V02, troque `file` pela versão aprovada em 03_ASSETS/Final_Selected.
+// Manifesto de imagens. Controle interno: nada daqui aparece na interface,
+// exceto o aviso "Imagem ilustrativa" das imagens de kind "conceitual".
+// Situação de cada asset: ver ASSET_STATUS.md na raiz do projeto.
+//
+// Para trocar um asset provisório pelo final, gere os dois arquivos
+// /public/img/<file>-800.webp e <file>-1600.webp com o mesmo nome, ou
+// aponte `file` para o novo nome. O layout não precisa mudar.
 
 export type ImageKind = "documental" | "conceitual";
 
@@ -10,30 +12,30 @@ export type SiteImage = {
   file: string; // base do nome em /public/img, sem sufixo de largura
   alt: string;
   kind: ImageKind;
-  pdfPage?: number;
-  ratio: number; // largura / altura do arquivo derivado
+  source: string; // origem, só para controle interno
+  focus?: string; // object-position do recorte
 };
 
-const doc = (
-  file: string,
-  pdfPage: number,
-  ratio: number,
-  alt: string,
-): SiteImage => ({ file, alt, kind: "documental", pdfPage, ratio });
+const doc = (file: string, source: string, alt: string, focus?: string): SiteImage => ({
+  file,
+  alt,
+  kind: "documental",
+  source,
+  focus,
+});
 
 export const images = {
-  hero: doc("p24_estruturas_fabricadas", 24, 1652 / 828, "Estruturas metálicas pintadas, alinhadas em um galpão de fabricação"),
-  naval: doc("p17_manutencao_naval", 17, 4 / 3, "Profissional com EPI trabalhando em abertura no casco de uma embarcação"),
-  industrial: doc("p12_spool_fabricado", 12, 1657 / 970, "Spool de tubulação com flanges sobre cavaletes em oficina"),
-  civil: doc("p25_estrutura_galpao", 25, 1650 / 932, "Treliças metálicas de cobertura vistas de baixo"),
-  inspecao: doc("p30_inspecao_soldagem", 30, 1920 / 1279, "Inspeção de solda em tubo com equipamento de medição"),
-  redeTubulacoes: doc("p10_rede_tubulacoes", 10, 1920 / 935, "Rede de tubulações isoladas instalada junto ao teto"),
-  inspecaoTubulacao: doc("p30_inspecao_tubulacao", 30, 1920 / 1463, "Spool com flanges durante ensaio com líquido penetrante"),
-  isolamento: doc("p09_isolamento_termico", 9, 1440 / 1920, "Curva de tubulação com isolamento térmico e proteção metálica"),
-  manutencaoEstrutura: doc("p17_manutencao_estrutura", 17, 1655 / 924, "Equipe em manutenção de estrutura de convés"),
-  componente: doc("p28_componente_metalico", 28, 1920 / 1594, "Componente metálico de grande porte em fabricação"),
-  viga: doc("p23_viga_metalica", 23, 1920 / 1235, "Viga metálica de grande comprimento em galpão"),
-  chapas: doc("p23_chapas_aco", 23, 1646 / 1098, "Chapas de aço cortadas e empilhadas"),
+  hero: doc("p24_estruturas_fabricadas", "PDF p. 24", "Estruturas metálicas pintadas, alinhadas em um galpão de fabricação", "50% 60%"),
+  about: doc("p28_fabricacao_metalica", "PDF p. 28", "Calandra conformando chapa de aço em oficina"),
+  naval: doc("p17_manutencao_naval", "PDF p. 17", "Profissional com EPI trabalhando em abertura no casco de uma embarcação"),
+  industrial: doc("p12_spool_fabricado", "PDF p. 12", "Spool de tubulação com flanges sobre cavaletes em oficina"),
+  civil: doc("p25_estrutura_galpao", "PDF p. 25", "Treliças metálicas de cobertura vistas de baixo"),
+  capabilities: doc("p30_inspecao_soldagem", "PDF p. 30", "Inspeção de solda em tubo com equipamento de medição"),
+  infrastructure: doc("p23_viga_metalica", "PDF p. 23", "Viga metálica de grande comprimento em galpão de fabricação", "50% 55%"),
+  projectTubulacoes: doc("p10_rede_tubulacoes", "PDF p. 10", "Rede de tubulações isoladas instalada junto ao teto"),
+  projectSpool: doc("p30_inspecao_tubulacao", "PDF p. 30", "Spool com flanges durante ensaio com líquido penetrante"),
+  projectNaval: doc("p17_manutencao_estrutura", "PDF p. 17", "Equipe em manutenção de estrutura de convés"),
+  projectEstrutura: doc("p16_remocao_estrutura", "PDF p. 16", "Estrutura metálica treliçada sendo movimentada sobre a água com guindaste"),
 } satisfies Record<string, SiteImage>;
 
 export const imgSrc = (img: SiteImage, w: 800 | 1600 = 1600) =>
@@ -41,8 +43,3 @@ export const imgSrc = (img: SiteImage, w: 800 | 1600 = 1600) =>
 
 export const imgSrcSet = (img: SiteImage) =>
   `${imgSrc(img, 800)} 800w, ${imgSrc(img, 1600)} 1600w`;
-
-export const imageNote = (img: SiteImage) =>
-  img.kind === "conceitual"
-    ? "Imagem conceitual, ilustrativa"
-    : `Material institucional${img.pdfPage ? ` · p. ${img.pdfPage}` : ""}`;

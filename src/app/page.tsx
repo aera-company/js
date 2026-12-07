@@ -1,17 +1,23 @@
+import { Header } from "@/components/sections/Header";
 import { Hero } from "@/components/sections/Hero";
+import { About } from "@/components/sections/About";
 import { Segments } from "@/components/sections/Segments";
 import { Capabilities } from "@/components/sections/Capabilities";
-import { Records } from "@/components/sections/Records";
+import { Infrastructure } from "@/components/sections/Infrastructure";
 import { Closing } from "@/components/sections/Closing";
 
 export default function Home() {
   return (
-    <main>
-      <Hero />
-      <Segments />
-      <Capabilities />
-      <Records />
+    <>
+      <Header />
+      <main>
+        <Hero />
+        <About />
+        <Segments />
+        <Capabilities />
+        <Infrastructure />
+      </main>
       <Closing />
-    </main>
+    </>
   );
 }

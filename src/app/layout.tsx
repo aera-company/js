@@ -17,14 +17,14 @@ const geistMono = Geist_Mono({
 // Demonstração privada: nunca indexar. noindex não substitui controle de
 // acesso real caso um dia seja publicada.
 export const metadata: Metadata = {
-  title: "JS × AERA · Concept Preview 2027",
+  title: "JS Montagem e Manutenção On-Offshore",
   description:
-    "Demonstração conceitual privada. Conteúdo sujeito a validação.",
+    "Fabricação, montagem e manutenção para os setores naval, offshore, industrial e civil. Demonstração conceitual.",
   robots: { index: false, follow: false, nocache: true },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0b111a",
+  themeColor: "#f4f4f2",
 };
 
 export default function RootLayout({

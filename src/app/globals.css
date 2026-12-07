@@ -1,34 +1,42 @@
 @import "tailwindcss";
 
-/* Tokens do tema. Paleta de 02_BRAND/Color_Palette/palette.json. */
+/* Tokens do tema. Azul e vermelho partem das cores do logo original
+   (#0000FF e #FF0000), aprofundados para uso em superfície e texto. */
 :root {
-  --background: #f3f4f5;
+  --background: #f4f4f2;
   --paper: #ffffff;
-  --foreground: #0b111a;
-  --graphite: #303840;
-  --muted: #5b6670;
+  --foreground: #0c1226;
+  --muted: #5a6272;
   --steel: #b8c1ca;
-  --line: rgba(11, 17, 26, 0.14);
-  --accent: #d92730;
-  --navy: #0b111a;
-  --radius: 28px;
+  --steel-soft: #e3e6ea;
+  --line: rgba(12, 18, 38, 0.16);
+  --blue: #0a1a5c;
+  --blue-bright: #1f3fe0;
+  --accent: #e0141b;
+  --radius: 3px;
+  --header: 64px;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-paper: var(--paper);
   --color-foreground: var(--foreground);
-  --color-graphite: var(--graphite);
   --color-muted: var(--muted);
   --color-steel: var(--steel);
+  --color-steel-soft: var(--steel-soft);
   --color-line: var(--line);
+  --color-blue: var(--blue);
+  --color-blue-bright: var(--blue-bright);
   --color-accent: var(--accent);
-  --color-navy: var(--navy);
   --font-sans: var(--font-display);
   --font-mono: var(--font-geist-mono);
 }
 
 @layer base {
+  html {
+    scroll-padding-top: var(--header);
+  }
+
   html,
   body {
     background: var(--background);
@@ -44,14 +52,14 @@
   }
 
   ::selection {
-    background: var(--accent);
+    background: var(--blue);
     color: #fff;
   }
 
   :where(a, button, [role="button"]):focus-visible {
     outline: 2px solid var(--accent);
     outline-offset: 3px;
-    border-radius: 8px;
+    border-radius: 2px;
   }
 
   a,
@@ -72,28 +80,76 @@
   .display {
     font-weight: 600;
     letter-spacing: -0.035em;
-    line-height: 0.98;
-    font-stretch: 96%;
+    line-height: 1;
+    font-stretch: 95%;
+    text-wrap: balance;
   }
 
   .wrap {
     width: 100%;
-    max-width: 1360px;
+    max-width: 1400px;
     margin-inline: auto;
     padding-inline: clamp(20px, 4vw, 56px);
   }
 
-  .hero-media {
-    animation: hero-settle 2.2s cubic-bezier(0.22, 1, 0.36, 1) both;
+  /* Revelação tipográfica da hero: cada linha sobe de dentro de uma máscara. */
+  .line-mask {
+    display: block;
+    overflow: hidden;
+    padding-bottom: 0.08em;
+    margin-bottom: -0.08em;
+  }
+
+  .line-mask > span {
+    display: block;
+    animation: line-up 1s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .fade-up {
+    animation: fade-up 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+
+  .hero-mask {
+    animation: hero-mask 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+  }
+
+  /* Trilho horizontal sem barra de rolagem (galeria e abas no mobile). */
+  .rail {
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .rail::-webkit-scrollbar {
+    display: none;
   }
 }
 
-@keyframes hero-settle {
+@keyframes line-up {
   from {
-    transform: scale(1.07);
+    transform: translateY(105%);
   }
   to {
-    transform: scale(1);
+    transform: translateY(0);
+  }
+}
+
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes hero-mask {
+  from {
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    clip-path: inset(0 0 0 0);
   }
 }
 
@@ -102,6 +158,7 @@
   *::before,
   *::after {
     animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
     scroll-behavior: auto !important;

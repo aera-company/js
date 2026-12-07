@@ -1,143 +1,242 @@
 import { images, type SiteImage } from "./images";
 
-// Todo o conteúdo da demo. Nada aqui foi inventado: os itens vêm do PDF
-// institucional (p. 3 a 7 e legendas das p. 9 a 30). Métricas, clientes e
-// certificações ficam fora até validação comercial.
+// Conteúdo da demo. Fontes: apresentação comercial em PDF e site oficial
+// (jsmontagem.com.br). Onde as duas fontes divergem, o dado fica desligado
+// (`pending`) e registrado em PROJECT_JS.md, seção de pendências.
 
-export const brand = {
-  name: "JS Montagem e Manutenção",
-  suffix: "On-Offshore",
-  preview: "Concept Preview 2027",
-  signature: "JS × AERA",
-};
+export const nav = [
+  { href: "#sobre", label: "Sobre" },
+  { href: "#atuacao", label: "Atuação" },
+  { href: "#competencias", label: "Competências" },
+  { href: "#estrutura", label: "Estrutura" },
+  { href: "#contato", label: "Contato" },
+];
 
 export const hero = {
   headline: ["Construímos estruturas.", "Sustentamos operações."],
   support:
-    "Fabricação, montagem e manutenção para os setores naval, industrial e civil.",
-  poster: "/img/hero-poster.webp",
-  posterMobile: "/img/hero-poster-mobile.webp",
-  posterImage: images.hero,
-  // Filme de 12 a 15 s, sem áudio. Coloque os arquivos em /public/hero e
-  // preencha os caminhos. Com tudo null, a hero usa só o pôster.
+    "Soluções em fabricação, montagem e manutenção para os setores naval, offshore, industrial e civil.",
+  scope: ["Fabricação", "Montagem", "Manutenção"],
+  image: images.hero,
+  // Vídeo opcional, sem áudio. Arquivos em /public/hero. Com tudo null a
+  // hero usa só a fotografia, que é o estado principal da peça.
   video: {
-    mp4: null as string | null, // ex.: "/hero/hero-desktop.mp4"
-    webm: null as string | null, // ex.: "/hero/hero-desktop.webm"
-    mobileMp4: null as string | null, // ex.: "/hero/hero-mobile.mp4"
-    conceptual: true, // o filme usa KVs gerados: exibe o aviso de ilustrativo
+    mp4: null as string | null,
+    webm: null as string | null,
+    mobileMp4: null as string | null,
+    conceptual: true, // true se o filme usar imagens geradas
   },
 };
 
-export type Segment = {
-  id: string;
-  title: string;
-  text: string;
-  image: SiteImage;
-};
-
-export const segments: Segment[] = [
-  {
-    id: "naval",
-    title: "Naval & Offshore",
-    text: "Manutenção e reparo em embarcações e unidades offshore: tubulações, estruturas, olhais de içamento e dutos de HVAC.",
-    image: images.naval,
-  },
-  {
-    id: "industrial",
-    title: "Industrial",
-    text: "Fabricação e montagem de linhas, spools, skids, tanques e vasos de pressão, com isolamento térmico e inspeção de solda.",
-    image: images.industrial,
-  },
-  {
-    id: "civil",
-    title: "Civil",
-    text: "Estruturas metálicas para galpões, pontes, passarelas, escadas e mezaninos.",
-    image: images.civil,
-  },
-];
-
-export const capabilities = {
-  title: "Estrutura para grandes desafios.",
-  intro:
-    "Fabricação, montagem e manutenção reunidas em uma mesma operação.",
-  image: images.inspecao,
-  columns: [
+export const about = {
+  title: "Uma operação completa, da fabricação à manutenção.",
+  text: "Com sede no Rio de Janeiro, a JS reúne caldeiraria, soldagem, tubulação, pintura e inspeção para atender embarcações, plantas industriais e obras civis.",
+  image: images.about,
+  facts: [
+    { label: "Sede", value: "Rio de Janeiro, RJ" },
+    { label: "Escopo", value: "Fabricação, montagem e manutenção" },
+    { label: "Setores", value: "Naval, offshore, industrial e civil" },
+    { label: "Atendimento", value: "Emergência 24 horas" },
+  ],
+  values: [
     {
-      title: "Fabricação",
-      items: [
-        "Caldeiraria",
-        "Spools e tubulações de baixa e alta pressão",
-        "Tanques, silos e vasos de pressão",
-        "Skids, cestas e caixas metálicas",
-        "Dispositivos de içamento",
-      ],
+      title: "Segurança",
+      text: "Produtividade e conhecimento técnico dentro dos mais altos padrões de segurança.",
     },
     {
-      title: "Montagem",
-      items: [
-        "Redes, linhas e válvulas",
-        "Estruturas, pontes e passarelas",
-        "Dutos de HVAC em inox e galvanizado",
-        "Isolamento térmico e proteção mecânica",
-        "Esteiras transportadoras",
-      ],
+      title: "Iniciativa",
+      text: "Responsabilidade social e estímulo ao mérito e ao crescimento de cada colaborador.",
     },
     {
-      title: "Manutenção",
-      items: [
-        "Reparos em estruturas navais",
-        "Substituição de válvulas e olhais",
-        "Reparo e limpeza de âncoras",
-        "Escadas e acessos",
-        "Esteiras transportadoras",
-      ],
+      title: "Foco no cliente",
+      text: "Atenção à satisfação do cliente e à qualidade dos serviços.",
     },
   ],
-  support: ["Solda", "Pintura", "Inspeção de solda", "Usinagem em parceria"],
-  // Números de infraestrutura: PDF e site divergem. Manter desligado até
-  // validação comercial. Preencher `items` e ligar `enabled` na V02.
+};
+
+export type Segment = { id: string; title: string; text: string; scope: string[]; image: SiteImage };
+
+export const segments = {
+  title: ["Diferentes ambientes.", "Uma mesma capacidade de execução."],
+  items: [
+    {
+      id: "naval",
+      title: "Naval & Offshore",
+      text: "Manutenção, reparo e fabricação para embarcações e unidades offshore.",
+      scope: ["Tubulações e válvulas", "Estruturas e olhais de içamento", "Dutos de HVAC e isolamento", "Cestas e caixas metálicas"],
+      image: images.naval,
+    },
+    {
+      id: "industrial",
+      title: "Industrial",
+      text: "Fabricação e montagem de sistemas para plantas industriais.",
+      scope: ["Linhas, redes e spools", "Tanques, silos e vasos de pressão", "Skids de gases", "Esteiras transportadoras"],
+      image: images.industrial,
+    },
+    {
+      id: "civil",
+      title: "Civil & Estruturas Metálicas",
+      text: "Estruturas metálicas para galpões, pontes e construção modular.",
+      scope: ["Galpões e construção modular", "Pontes, viadutos e passarelas", "Escadas e mezaninos", "Estruturas pesadas"],
+      image: images.civil,
+    },
+  ] as Segment[],
+};
+
+export type Capability = { title: string; summary: string; items: string[] };
+
+export const capabilities = {
+  title: "Competência técnica em cada etapa.",
+  intro: "Oito frentes de trabalho que cobrem o ciclo completo de um serviço.",
+  image: images.capabilities,
+  groups: [
+    {
+      title: "Caldeiraria e estruturas metálicas",
+      summary: "Fabricação, instalação e manutenção.",
+      items: [
+        "Estruturas, pontes, passarelas, escadas e mezaninos",
+        "Tanques de fluidos em aço carbono e aço inox",
+        "Silos, vasos e tanques de pressão",
+        "Skids, cestas e caixas metálicas",
+        "Dispositivos de içamento, como spreader bars e olhais",
+      ],
+    },
+    {
+      title: "Soldagem especializada",
+      summary: "Processos e ligas para serviços críticos.",
+      items: [
+        "Eletrodo revestido, TIG, MIG e MAG",
+        "Soldagem na posição 6G",
+        "Aços duplex e super duplex",
+        "Soldadores qualificados em ligas comuns e especiais",
+      ],
+    },
+    {
+      title: "Tubulações e sistemas industriais",
+      summary: "Linhas de baixa e alta pressão.",
+      items: [
+        "Montagem de redes, linhas e spools",
+        "Tubulações de água salgada, óleo e outros fluidos",
+        "Tubulações em aço 4130 de alta pressão para serviço com H2S",
+        "Tubulações de thrusters e stand pipe manifold",
+        "Instalação, manutenção e substituição de válvulas",
+      ],
+    },
+    {
+      title: "Manutenção e montagem",
+      summary: "Em campo, a bordo e em planta.",
+      items: [
+        "Montagem industrial",
+        "Tanques de armazenamento e processamento",
+        "Vigas de moon pool, estrutura de helideck e módulos de acomodação",
+        "Esteiras transportadoras: fornecimento, instalação e manutenção",
+        "Remoção de estruturas, reparo de âncoras e substituição de defensas",
+      ],
+    },
+    {
+      title: "Pintura e proteção de superfícies",
+      summary: "Aplicação com procedimento e laudo.",
+      items: [
+        "Procedimento de pintura definido para cada serviço",
+        "Trabalho acompanhado por inspetores",
+        "Emissão de laudo",
+      ],
+    },
+    {
+      title: "Inspeção e controle de qualidade",
+      summary: "Ensaios não destrutivos em solda.",
+      items: [
+        "Inspeção de soldagem",
+        "Ensaio visual e líquido penetrante",
+        "Partículas magnéticas e ultrassom",
+        "Inspetores qualificados em ensaios não destrutivos",
+      ],
+    },
+    {
+      title: "Isolamento térmico e HVAC",
+      summary: "Para aplicações navais e industriais.",
+      items: [
+        "Isolamento em fibra cerâmica, lã de rocha e lã de vidro",
+        "Proteção mecânica em alumínio, aço galvanizado, inox ou tecido",
+        "Dutos de HVAC em inox e galvanizado",
+        "Fabricação e instalação",
+      ],
+    },
+    {
+      title: "Mão de obra especializada",
+      summary: "Equipes técnicas e de engenharia.",
+      items: [
+        "Engenheiros mecânicos, civis, de segurança e ambientais",
+        "Projetistas e gerentes de planejamento",
+        "Soldadores, caldeireiros e encanadores",
+        "Instrumentistas e mecânicos de manutenção",
+        "Alpinistas industriais, isoladores térmicos e montadores de andaimes",
+      ],
+    },
+  ] as Capability[],
+  // Serviço de terceiros, identificado como tal.
+  partnerNote:
+    "Usinagem convencional e não convencional (torneamento, fresamento, furação e aplainamento) é realizada em parceria.",
+  // Normas e qualificações citadas no PDF. Só exibir depois de validar a
+  // vigência com a JS. Não transformar em selo.
+  pendingStandards: [
+    "NORSOK M-501, sistemas 1 e 7 (pintura)",
+    "ISO 12944:2018 (pintura)",
+    "SNQS/ABENDI (inspetores de END)",
+    "IRATA N1, N2 e N3 (alpinismo industrial)",
+  ],
+};
+
+export const infrastructure = {
+  title: "Estrutura para grandes desafios.",
+  text: "Instalações de fabricação e uma base de apoio a operações portuárias sustentam a execução dentro e fora da oficina.",
+  image: images.infrastructure,
+  facilities: [
+    { title: "Fabricação e pintura", text: "Galpão para fabricação de pequeno e médio porte, com área de pintura." },
+    { title: "Caldeiraria pesada", text: "Galpão dedicado à fabricação de caldeiraria pesada." },
+    { title: "Apoio a port call", text: "Base de apoio para atendimento a embarcações em escala." },
+  ],
+  equipment: ["Ponte rolante", "Cabine de pintura", "Frota própria para transporte de material"],
+  // PDF e site oficial divergem em quantidade de galpões, áreas e endereços.
+  // Preencher e ligar somente após validação comercial.
   metrics: {
     enabled: false,
     items: [] as { value: string; label: string }[],
   },
 };
 
-export type RecordGroup = {
-  id: string;
-  title: string;
-  text: string;
-  images: SiteImage[];
+export type Project = { category: string; image: SiteImage };
+
+export const projects = {
+  title: "Registros de execução",
+  text: "Uma seleção de trabalhos em diferentes frentes.",
+  // Sem nome de projeto, cliente, data ou resultado até validação.
+  items: [
+    { category: "Tubulações e isolamento", image: images.projectTubulacoes },
+    { category: "Spools e inspeção", image: images.projectSpool },
+    { category: "Manutenção naval", image: images.projectNaval },
+    { category: "Estruturas metálicas", image: images.projectEstrutura },
+  ] as Project[],
 };
 
-export const records = {
-  title: "Registros de serviços",
-  notice: "Imagens do material institucional. Contexto a confirmar.",
-  groups: [
-    {
-      id: "tubulacoes",
-      title: "Tubulações e spools",
-      text: "Montagem de redes, linhas e spools, com isolamento térmico e proteção mecânica.",
-      images: [images.redeTubulacoes, images.inspecaoTubulacao, images.isolamento],
-    },
-    {
-      id: "naval",
-      title: "Manutenção naval",
-      text: "Reparos e substituições em estruturas de embarcações.",
-      images: [images.manutencaoEstrutura, images.componente],
-    },
-    {
-      id: "estruturas",
-      title: "Estruturas metálicas",
-      text: "Estruturas pesadas, vigas e chapas para obras industriais e civis.",
-      images: [images.viga, images.chapas],
-    },
-  ] as RecordGroup[],
+// Faixa de clientes e parceiros. Só entra marca com relação e autorização
+// de uso confirmadas. Com a lista vazia, a faixa não é publicada; em
+// desenvolvimento local ela aparece com espaços vazios para avaliar o layout.
+export const clients = {
+  title: "Clientes e parceiros",
+  items: [] as { name: string; logo: string }[],
+  placeholderSlots: 6,
 };
 
 export const closing = {
-  headline: "Uma nova perspectiva para a força da JS.",
-  credit: "AERA®",
-  creditLine: "Creative Strategy & Digital Experiences",
-  disclaimer:
-    "Demonstração conceitual. Conteúdo sujeito a validação. Não destinado à publicação comercial.",
+  headline: "Vamos conversar sobre a sua operação.",
+  contactName: "Uederson Silva",
+  phoneLabel: "+55 21 98223-7219",
+  phoneHref: "tel:+5521982237219",
+  whatsappHref: "https://wa.me/5521982237219",
+  email: "comercial@jsmontagem.com.br",
+  company: "JS Montagem e Manutenção On-Offshore",
+  credit: "Creative Direction & Digital Experience by AERA®",
+  preview: "Concept Preview 2027",
+  disclaimer: "Demonstração conceitual. Conteúdo sujeito a validação.",
 };

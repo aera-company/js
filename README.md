@@ -1,6 +1,6 @@
-# JS × AERA · Concept Preview 2027 (V01)
+# JS × AERA · Concept Preview 2027 (V02)
 
-Demonstração privada. Sem deploy, sem analytics, sem formulário. `robots` bloqueia indexação, mas isso não substitui controle de acesso se um dia for publicada.
+Demonstração privada da landing institucional da JS Montagem e Manutenção On-Offshore. Uma página, seis momentos. Sem CMS, formulário ou analytics.
 
 ## Rodar
 
@@ -13,19 +13,25 @@ Abre em http://localhost:3130. `npm run build` e `npm run lint` passam.
 ## Onde mexer
 
 - Conteúdo de todos os blocos: `src/data/site.ts`
-- Manifesto de imagens (origem, página do PDF, tipo): `src/data/images.ts`
+- Manifesto de imagens: `src/data/images.ts`
 - Tema e tokens: `src/app/globals.css`
 - Blocos: `src/components/sections/`
-
-## Filme da hero
-
-Coloque os arquivos em `public/hero/` e preencha `hero.video` em `src/data/site.ts` (`mp4`, `webm`, `mobileMp4`). Sem vídeo, a hero usa o pôster. Com movimento reduzido no sistema, o vídeo não carrega. Pôsteres: `public/img/hero-poster.webp` e `hero-poster-mobile.webp`.
+- Movimento (revelações, máscara, parallax): `src/components/ui/Reveal.tsx`
 
 ## Imagens
 
-`public/img` contém derivados de `03_ASSETS/Preprocessed` (recorte das molduras do PDF, WebP em 800 e 1600 px). Os originais não foram alterados. Na V02, trocar pelos masters aprovados em `03_ASSETS/Final_Selected` mantendo os nomes, ou ajustar `file` no manifesto.
+`public/img` guarda cada imagem em dois tamanhos, `<nome>-800.webp` e `<nome>-1600.webp`. Para trocar, substitua o par mantendo o nome ou ajuste `file` no manifesto. Imagens com `kind: "conceitual"` recebem o aviso "Imagem ilustrativa" automaticamente.
+
+## Vídeo da hero (opcional)
+
+Arquivos em `public/hero/` e caminhos em `hero.video`, em `src/data/site.ts`. Sem vídeo, ou com movimento reduzido no sistema, a hero usa a fotografia.
+
+## Proteção de acesso
+
+`src/proxy.ts` aplica HTTP Basic quando as variáveis `PREVIEW_USER` e `PREVIEW_PASSWORD` existem no ambiente. Sem elas a página fica aberta. Definir na Vercel e publicar de novo. `robots` e a meta `noindex` continuam ativos nos dois casos.
 
 ## Desligado até validação
 
-- Números de infraestrutura: `capabilities.metrics.enabled` em `src/data/site.ts`
-- Clientes, parcerias, normas e certificações: não entram no conteúdo
+- Números de infraestrutura: `infrastructure.metrics`
+- Marcas de clientes e parceiros: `clients.items` (em desenvolvimento a faixa aparece com espaços vazios; em produção só com marcas)
+- Normas e qualificações: `capabilities.pendingStandards`

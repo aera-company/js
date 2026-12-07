@@ -1,64 +1,38 @@
-import { brand, hero } from "@/data/site";
-import { imageNote } from "@/data/images";
+import { hero } from "@/data/site";
 import { HeroMedia } from "./HeroMedia";
 
-const hasVideo = Boolean(hero.video.mp4 || hero.video.webm || hero.video.mobileMp4);
-
+/* Primeira dobra: tipografia sobre fundo claro e uma fotografia larga.
+   Funciona como peça estática; o movimento é só acabamento. */
 export function Hero() {
   return (
-    <section className="p-2 md:p-3">
-      <div className="relative flex h-[calc(100svh-16px)] min-h-[560px] flex-col overflow-hidden rounded-[var(--radius)] bg-navy text-white md:h-[calc(100svh-24px)]">
-        <HeroMedia />
+    <section id="topo" className="flex min-h-[calc(100svh-var(--header))] flex-col">
+      <div className="wrap pt-8 md:pt-12">
+        <h1 className="display text-[clamp(2.4rem,7.5vw,7.25rem)]">
+          {hero.headline.map((line, i) => (
+            <span key={line} className="line-mask">
+              <span style={{ animationDelay: `${i * 110}ms` }}>{line}</span>
+            </span>
+          ))}
+        </h1>
 
-        <header className="relative z-10 flex items-center justify-between gap-4 p-5 md:p-8">
-          <div className="flex items-center gap-3">
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src="/brand/logo_simbolo_original.png"
-              alt="Símbolo JS"
-              width={44}
-              height={44}
-              className="h-10 w-10 rounded-full bg-white object-contain p-[3px] md:h-11 md:w-11"
-            />
-            <p className="text-[15px] font-medium leading-tight">
-              {brand.name}
-              <span className="block text-white/65">{brand.suffix}</span>
-            </p>
-          </div>
-          <p className="label rounded-full border border-white/30 px-3.5 py-2 text-white/90 backdrop-blur-sm">
-            {brand.preview}
+        <div className="fade-up mt-6 grid gap-6 md:mt-9 md:grid-cols-12 md:items-end md:gap-8" style={{ animationDelay: "350ms" }}>
+          <p className="max-w-[38ch] text-lg leading-snug text-foreground/80 md:col-span-6 md:text-[22px]">
+            {hero.support}
           </p>
-        </header>
-
-        <div className="relative z-10 mt-auto p-5 pb-7 md:p-8 md:pb-10">
-          <h1 className="display text-[clamp(2.5rem,7.4vw,7rem)]">
-            {hero.headline.map((line) => (
-              <span key={line} className="block">
-                {line}
-              </span>
+          <ul className="label flex gap-5 text-foreground/80 md:col-span-6 md:justify-end md:gap-8">
+            {hero.scope.map((item, i) => (
+              <li key={item} className="flex items-center gap-2">
+                <span className="text-[#c40f16]">0{i + 1}</span>
+                {item}
+              </li>
             ))}
-          </h1>
-          <div className="mt-6 flex flex-col gap-6 md:mt-9 md:flex-row md:items-end md:justify-between">
-            <p className="max-w-[34ch] text-lg leading-snug text-white/85 md:text-xl">
-              {hero.support}
-            </p>
-            <div className="flex items-center justify-between gap-6 md:justify-end">
-              <p className="label text-white/60">
-                {hasVideo && hero.video.conceptual
-                  ? "Filme conceitual, ilustrativo"
-                  : `Imagem provisória · ${imageNote(hero.posterImage)}`}
-              </p>
-              <a
-                href="#atuacao"
-                className="group inline-flex shrink-0 items-center gap-2 rounded-full bg-white px-4 py-2.5 text-sm font-medium text-navy transition-transform duration-200 active:scale-[0.97]"
-              >
-                Role
-                <svg aria-hidden width="14" height="14" viewBox="0 0 14 14" className="transition-transform duration-300 group-hover:translate-y-0.5">
-                  <path d="M7 1v11M2.5 7.5 7 12l4.5-4.5" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </a>
-            </div>
-          </div>
+          </ul>
+        </div>
+      </div>
+
+      <div className="wrap mt-7 flex flex-1 flex-col pb-5 md:mt-10 md:pb-8">
+        <div className="relative min-h-[300px] flex-1 md:min-h-[320px]">
+          <HeroMedia />
         </div>
       </div>
     </section>
