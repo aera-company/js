@@ -14,10 +14,22 @@ export const nav = [
 
 export const hero = {
   headline: ["Construímos estruturas.", "Sustentamos operações."],
-  support:
+  subheadline:
     "Soluções em fabricação, montagem e manutenção para os setores naval, offshore, industrial e civil.",
   scope: ["Fabricação", "Montagem", "Manutenção"],
   image: images.hero,
+  // Arquivos da fotografia principal, gerados a partir do master restaurado
+  // em 03_ASSETS/Magnific_Restored. O recorte vertical serve o mobile.
+  sources: {
+    desktop: [
+      { src: "/img/hero-1200.webp", width: 1200 },
+      { src: "/img/hero-2400.webp", width: 2400 },
+    ],
+    mobile: "/img/hero-mobile-1200.webp",
+  },
+  // Fotografia de apoio, em primeiro plano sobre a principal.
+  support: images.industrial,
+  place: "Rio de Janeiro, RJ",
   // Vídeo opcional, sem áudio. Arquivos em /public/hero. Com tudo null a
   // hero usa só a fotografia, que é o estado principal da peça.
   video: {

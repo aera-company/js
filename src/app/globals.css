@@ -113,6 +113,22 @@
     animation: hero-mask 1.3s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
   }
 
+  /* Deriva lenta da fotografia da hero: zoom e deslocamento quase imperceptíveis. */
+  .hero-drift {
+    animation: hero-drift 32s ease-in-out infinite alternate;
+  }
+
+  /* Régua técnica: marcas finas a cada meia coluna do grid. */
+  .ruler {
+    height: 7px;
+    background-image: repeating-linear-gradient(
+      90deg,
+      var(--line) 0 1px,
+      transparent 1px calc(100% / 24)
+    );
+    border-top: 1px solid var(--line);
+  }
+
   /* Trilho horizontal sem barra de rolagem (galeria e abas no mobile). */
   .rail {
     scrollbar-width: none;
@@ -144,9 +160,18 @@
   }
 }
 
+@keyframes hero-drift {
+  from {
+    transform: scale(1.03) translate3d(0, 0, 0);
+  }
+  to {
+    transform: scale(1.085) translate3d(-1.2%, -0.8%, 0);
+  }
+}
+
 @keyframes hero-mask {
   from {
-    clip-path: inset(0 0 100% 0);
+    clip-path: inset(100% 0 0 0);
   }
   to {
     clip-path: inset(0 0 0 0);

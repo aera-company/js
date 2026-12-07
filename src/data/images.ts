@@ -25,10 +25,10 @@ const doc = (file: string, source: string, alt: string, focus?: string): SiteIma
 });
 
 export const images = {
-  hero: doc("p24_estruturas_fabricadas", "PDF p. 24", "Estruturas metálicas pintadas, alinhadas em um galpão de fabricação", "50% 60%"),
+  hero: doc("p24_estruturas_fabricadas", "PDF p. 24, restaurada no Magnific (Precision 4x)", "Estruturas metálicas pintadas, alinhadas em um galpão de fabricação", "50% 60%"),
   about: doc("p28_fabricacao_metalica", "PDF p. 28", "Calandra conformando chapa de aço em oficina"),
   naval: doc("p17_manutencao_naval", "PDF p. 17", "Profissional com EPI trabalhando em abertura no casco de uma embarcação"),
-  industrial: doc("p12_spool_fabricado", "PDF p. 12", "Spool de tubulação com flanges sobre cavaletes em oficina"),
+  industrial: doc("p12_spool_fabricado", "PDF p. 12, restaurada no Magnific (Precision 2x)", "Spool de tubulação com flanges sobre cavaletes em oficina"),
   civil: doc("p25_estrutura_galpao", "PDF p. 25", "Treliças metálicas de cobertura vistas de baixo"),
   capabilities: doc("p30_inspecao_soldagem", "PDF p. 30", "Inspeção de solda em tubo com equipamento de medição"),
   infrastructure: doc("p23_viga_metalica", "PDF p. 23", "Viga metálica de grande comprimento em galpão de fabricação", "50% 55%"),
